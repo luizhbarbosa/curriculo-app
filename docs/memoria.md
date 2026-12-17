@@ -3,12 +3,14 @@
 Atualize ao fim de cada sessão de trabalho (humano ou agente). Mantenha curto.
 
 ## Estado atual (2026-12-17)
-- Nenhum código escrito ainda. T04–T07 concluídas; o prompt trata `[PREENCHER]` e `[CONFIRMAR]` como informação pendente.
+- T01 e T02 concluídas; T04–T07 concluídas. `index.html` contém a navegação e o esqueleto das telas; `css/estilo.css` contém estilos locais responsivos.
 - Perfil Mestre pessoal concluído em `modelos/perfil-mestre.local.md`, excluído do Git. O modelo público segue em branco.
 - Perfis fictício e de saídas de teste também ficam em arquivos locais excluídos do Git.
 - T07 testada com três anúncios reais; resultados registrados em `docs/prompt-base.md`. A paginação real será validada em T21; instrução maliciosa, em T23.
 - T01 concluída: estrutura prevista em `docs/arquitetura.md` conferida em `config/`, `css/`, `docs/`, `js/`, `js/providers/` e `modelos/`.
-- Próximo passo: T02, criar o esqueleto navegável em `index.html`.
+- T02 concluída: seções acessíveis e navegáveis, sem lógica ativa. Campos desativados até haver armazenamento seguro e adaptadores.
+- CSP de T02 permite somente recursos locais e conexões ao próprio site; liberar domínios dos provedores após conferi-los em T14.
+- Próximo passo: T03, escolher hospedagem e publicar a página de teste; a escolha ainda precisa ser confirmada.
 
 ## Decisões
 | ID | Decisão | Motivo |
