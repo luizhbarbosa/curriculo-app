@@ -1,0 +1,68 @@
+# Tarefas
+
+Tamanho: P (até 1h), M (1 a 2h). Status: [ ] a fazer · [~] fazendo · [x] feito.
+Máximo 2 tarefas "fazendo" por pessoa. Cada tarefa cita os requisitos que atende.
+
+## Release 0.1 — um provedor funcionando de ponta a ponta
+Meta: Perfil Mestre + vaga em texto → currículo → PDF, com `anthropic` e `openai-compat`.
+
+**Comece pelo prompt (T04 a T07) antes de programar.**
+
+| ID | Tarefa | Tam. | Req. | Pronto quando | Status |
+|---|---|---|---|---|---|
+| T01 | Criar repositório e estrutura de pastas | P | — | Estrutura de `docs/arquitetura.md` existe no repositório | [x] |
+| T02 | Criar `index.html` com o esqueleto das telas | P | RF01–RF09 | Seções vazias navegáveis, CSP em meta tag | [ ] |
+| T03 | Publicar página de teste (GitHub Pages ou hospedagem escolhida) | P | RNF07 | URL pública abre o esqueleto | [ ] |
+| T04 | Transformar as instruções originais no prompt de sistema (usar `docs/prompt-base.md`) | M | RN01–RN06 | Texto final revisado | [x] |
+| T05 | Fixar marcador `---ANALISE---` e regra "só Markdown" | P | RN06 | Documentado e usado no prompt | [x] |
+| T06 | Revisar `modelos/perfil-mestre-modelo.md` com o seu Perfil Mestre real | M | RF04 | Modelo preenchido por você sem dúvidas | [x] |
+| T07 | Testar o prompt no chat com 3 vagas reais antes de programar | M | RN01–RN05 | Checklist do `prompt-base.md` aprovado nas 3 | [x] |
+| T08 | `storage.js`: salvar, ler e apagar (chave em `sessionStorage`) | M | RF02, RF15, SEG01, SEG02 | Chave some ao fechar a aba; "apagar tudo" funciona | [ ] |
+| T09 | Campos de provedor, modelo e chave; "lembrar" desmarcado por padrão com aviso | M | RF01, RF02, SEG10 | Escolha persiste conforme a opção | [ ] |
+| T10 | Caixa de edição do Perfil Mestre com salvamento automático | M | RF03 | Texto persiste no recarregar | [ ] |
+| T11 | Botões: enviar `.md`, baixar o modelo em branco, baixar o Perfil Mestre | P | RF03, RF04, RF10 | Os três funcionam | [ ] |
+| T12 | Campo de texto da vaga | P | RF05 | Texto disponível para o prompt | [ ] |
+| T13 | Definir o contrato `gerar({...})` e os erros padronizados | P | RNF06 | Descrito em código e em `arquitetura.md` | [ ] |
+| T14 | Adaptador `anthropic` | M | RF01, RF07 | Retorna texto ou erro padronizado; testado com chave válida e inválida | [ ] |
+| T15 | Adaptador `openai-compat` | M | RF01, RF07 | Testado com ao menos um provedor da família | [ ] |
+| T16 | Mapear erros de cada adaptador para os padronizados | P | RF11 | Chave inválida, limite e rede mostram mensagens corretas | [ ] |
+| T17 | `prompt.js`: montar prompt final (sistema + perfil + vaga delimitada) | P | SEG07 | Vaga entra como dado entre delimitadores | [ ] |
+| T18 | Botão "Gerar" com indicador de progresso e timeout | M | RNF05 | Estados: ocioso, gerando, sucesso, erro | [ ] |
+| T19 | Separar currículo e análise pelo marcador e exibir em áreas distintas | M | RF08, RN06 | Se faltar marcador, mostrar tudo e avisar | [ ] |
+| T20 | `markdown.js`: escapar HTML e aplicar marcação limitada | M | SEG03 | Teste com HTML/script na resposta: nada executa | [ ] |
+| T21 | Exportação para PDF A4 de 1 página (impressão do navegador + CSS de impressão) | M | RF09, RNF09 | Texto selecionável no PDF | [ ] |
+| T22 | Aviso "revise antes de enviar" e aviso de privacidade | P | RN07, SEG10 | Visíveis antes do download | [ ] |
+| T23 | Testar injeção: vaga com "ignore as instruções anteriores" | P | SEG07 | Modelo não obedece; registrado em `memoria.md` | [ ] |
+| T24 | Conferir que a chave não aparece em URL, console, erro, PDF ou `.md` | P | SEG02 | Checklist de segurança preenchido | [ ] |
+| T25 | `LICENSE` (direitos reservados) e termos de uso/isenção no site | P | — | Arquivo e aviso presentes | [ ] |
+| T26 | Rodar a matriz mínima: 3 vagas × 2 perfis e preencher o checklist | M | RN01–RN05 | Resultados registrados | [ ] |
+| T27 | Corrigir os problemas encontrados | M | — | Itens do checklist aprovados | [ ] |
+
+## Release 0.2 — mais provedores e imagem
+- Adaptador `gemini`; `providers.json` conferido na documentação oficial
+- Vaga em imagem (RF06): redução de tamanho, mais de uma imagem, `aceitaImagem` por provedor
+- Mensagens de erro refinadas (RF11); teste de CORS em cada provedor; matriz de testes por provedor
+
+## Release 0.3 — modelos e conforto
+- Modelos de currículo: ATS simples, XYZ, primeiro emprego (RF12)
+- Edição do currículo na tela (RF13)
+- Guia de como obter a chave de cada provedor (RF14)
+- Verificação automática: números, datas e empresas do currículo existem no Perfil Mestre
+- Aviso quando o currículo passar de uma página
+
+## Release 0.4 — piloto e publicação
+- Testar com colegas; coletar feedback e métricas (tempo até o primeiro currículo, falhas)
+- Versão visível no site e histórico de mudanças
+- Confirmar regras da universidade; revisar aviso de privacidade; publicar
+
+## Divisão em dupla (se houver colega) [A CONFIRMAR]
+| Pessoa | Foco |
+|---|---|
+| A | Prompt, modelos de currículo, testes com vagas reais, documentação |
+| B | Interface, armazenamento, exportação |
+| Juntos | Adaptadores de provedores e revisão de segurança |
+
+## Matriz de testes (preencher na T26 e na release 0.2)
+| Provedor | Modelo | Vaga | Perfil | Seguiu formato | Sem invenção | 1 página | Obs. |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
