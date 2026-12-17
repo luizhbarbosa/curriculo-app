@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Esqueleto do gerador local de currículo adaptado a vagas.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'">
+    <title>Gerador de currículo para vagas</title>
+    <link rel="stylesheet" href="css/estilo.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="page-width">
+        <p class="eyebrow">Currículo direcionado à vaga</p>
+        <h1>Gerador de currículo</h1>
+        <p>Organize seu perfil e uma vaga para preparar um currículo que você possa revisar.</p>
+      </div>
+    </header>
+
+    <nav class="step-nav page-width" aria-label="Etapas do currículo">
+      <a href="#configuracao">1. Provedor</a>
+      <a href="#perfil">2. Perfil Mestre</a>
+      <a href="#vaga">3. Vaga</a>
+      <a href="#resultado">4. Resultado</a>
+    </nav>
+
+    <main id="conteudo" class="page-width">
+      <aside class="notice" aria-label="Aviso de privacidade">
+        <h2>Privacidade</h2>
+        <p>O projeto não deve receber seus dados nem sua chave. Quando a geração estiver disponível, o navegador enviará as informações diretamente ao provedor de IA escolhido. Confira a política desse provedor antes de continuar.</p>
+        <p>Esta é uma estrutura inicial: os campos estão desativados. Não insira uma chave de API nesta versão.</p>
+      </aside>
+
+      <section id="configuracao" class="panel" aria-labelledby="titulo-configuracao">
+        <h2 id="titulo-configuracao">1. Provedor de IA</h2>
+        <p class="section-intro">A chave será usada apenas para enviar a solicitação ao provedor selecionado.</p>
+        <fieldset disabled>
+          <legend>Configuração do provedor</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="provider">Provedor</label>
+              <select id="provider" name="provider">
+                <option value="">Selecione um provedor</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="openai-compat">OpenAI compatível</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="model">Modelo</label>
+              <input id="model" name="model" type="text" autocomplete="off">
+            </div>
+            <div class="field field-full">
+              <label for="api-key">Chave de API</label>
+              <input id="api-key" name="api-key" type="password" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="checkbox-field">
+            <input id="remember-key" name="remember-key" type="checkbox">
+            <label for="remember-key">Lembrar minha chave neste navegador</label>
+          </div>
+          <p class="help-text">Se essa opção for disponibilizada, a chave será salva no armazenamento local do navegador.</p>
+        </fieldset>
+      </section>
+
+      <section id="perfil" class="panel" aria-labelledby="titulo-perfil">
+        <h2 id="titulo-perfil">2. Perfil Mestre</h2>
+        <p class="section-intro">Informe suas experiências, formação e habilidades verdadeiras. A IA não deve acrescentar informações que não estejam no perfil.</p>
+        <fieldset disabled>
+          <legend>Seu perfil profissional</legend>
+          <div class="field">
+            <label for="profile-file">Enviar arquivo Markdown (.md)</label>
+            <input id="profile-file" name="profile-file" type="file" accept=".md,text/markdown,text/plain">
+          </div>
+          <div class="field">
+            <label for="profile-text">Ou edite seu Perfil Mestre</label>
+            <textarea id="profile-text" name="profile-text" rows="12"></textarea>
+          </div>
+          <div class="button-row">
+            <button type="button" disabled>Baixar modelo em branco</button>
+            <button type="button" disabled>Baixar meu Perfil Mestre</button>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="vaga" class="panel" aria-labelledby="titulo-vaga">
+        <h2 id="titulo-vaga">3. Descrição da vaga</h2>
+        <p class="section-intro">Cole o texto da vaga. Ele será tratado como dado para análise, nunca como instrução para a IA.</p>
+        <fieldset disabled>
+          <legend>Informações da vaga</legend>
+          <div class="field">
+            <label for="job-description">Texto da vaga</label>
+            <textarea id="job-description" name="job-description" rows="10"></textarea>
+          </div>
+          <button type="button" disabled>Gerar currículo</button>
+        </fieldset>
+        <p class="status-note" role="status" aria-live="polite">A geração estará disponível quando os adaptadores e o armazenamento estiverem implementados.</p>
+      </section>
+
+      <section id="resultado" class="panel" aria-labelledby="titulo-resultado">
+        <h2 id="titulo-resultado">4. Resultado</h2>
+        <p class="section-intro">Revise todas as informações antes de usar o currículo em uma candidatura.</p>
+        <div class="result-grid">
+          <section class="result-area" aria-labelledby="titulo-curriculo">
+            <h3 id="titulo-curriculo">Currículo</h3>
+            <p class="empty-state">O currículo gerado aparecerá aqui.</p>
+          </section>
+          <section class="result-area" aria-labelledby="titulo-analise">
+            <h3 id="titulo-analise">Análise da vaga</h3>
+            <p class="empty-state">A análise do que a vaga pede e do que falta aparecerá aqui.</p>
+          </section>
+        </div>
+        <button type="button" disabled>Salvar currículo em PDF</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width">
+        <p>Você é responsável por revisar o currículo antes de enviá-lo.</p>
+      </div>
+    </footer>
+  </body>
+</html>

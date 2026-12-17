@@ -11,7 +11,7 @@ Meta: Perfil Mestre + vaga em texto → currículo → PDF, com `anthropic` e `o
 | ID | Tarefa | Tam. | Req. | Pronto quando | Status |
 |---|---|---|---|---|---|
 | T01 | Criar repositório e estrutura de pastas | P | — | Estrutura de `docs/arquitetura.md` existe no repositório | [x] |
-| T02 | Criar `index.html` com o esqueleto das telas | P | RF01–RF09 | Seções vazias navegáveis, CSP em meta tag | [ ] |
+| T02 | Criar `index.html` com o esqueleto das telas | P | RF01–RF09 | Seções vazias navegáveis, CSP em meta tag | [x] |
 | T03 | Publicar página de teste (GitHub Pages ou hospedagem escolhida) | P | RNF07 | URL pública abre o esqueleto | [ ] |
 | T04 | Transformar as instruções originais no prompt de sistema (usar `docs/prompt-base.md`) | M | RN01–RN06 | Texto final revisado | [x] |
 | T05 | Fixar marcador `---ANALISE---` e regra "só Markdown" | P | RN06 | Documentado e usado no prompt | [x] |
