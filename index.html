@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Esqueleto do gerador local de currículo adaptado a vagas.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'">
+    <meta name="description" content="Prepare um currículo adaptado a uma vaga com seus dados locais.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.openai.com https://api.anthropic.com">
     <title>Gerador de currículo para vagas</title>
     <link rel="stylesheet" href="css/estilo.css">
   </head>
@@ -30,44 +30,51 @@
       <aside class="notice" aria-label="Aviso de privacidade">
         <h2>Privacidade</h2>
         <p>O projeto não deve receber seus dados nem sua chave. Quando a geração estiver disponível, o navegador enviará as informações diretamente ao provedor de IA escolhido. Confira a política desse provedor antes de continuar.</p>
-        <p>Esta é uma estrutura inicial: os campos estão desativados. Não insira uma chave de API nesta versão.</p>
+        <p>A chave é armazenada somente neste navegador e enviada diretamente ao provedor escolhido. Use uma chave com limite de gastos, evite computadores compartilhados e apague a chave quando terminar.</p>
       </aside>
 
       <section id="configuracao" class="panel" aria-labelledby="titulo-configuracao">
         <h2 id="titulo-configuracao">1. Provedor de IA</h2>
         <p class="section-intro">A chave será usada apenas para enviar a solicitação ao provedor selecionado.</p>
-        <fieldset disabled>
-          <legend>Configuração do provedor</legend>
-          <div class="field-grid">
-            <div class="field">
-              <label for="provider">Provedor</label>
-              <select id="provider" name="provider">
-                <option value="">Selecione um provedor</option>
-                <option value="anthropic">Anthropic</option>
-                <option value="openai-compat">OpenAI compatível</option>
-              </select>
+        <form id="provider-form">
+          <fieldset>
+            <legend>Configuração do provedor</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="provider">Provedor</label>
+                <select id="provider" name="provider" required>
+                  <option value="">Selecione um provedor</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="openai-compat">OpenAI compatível</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="model">Modelo</label>
+                <input id="model" name="model" type="text" autocomplete="off" required>
+              </div>
+              <div class="field field-full">
+                <label for="api-key">Chave de API</label>
+                <input id="api-key" name="api-key" type="password" autocomplete="off" required>
+              </div>
             </div>
-            <div class="field">
-              <label for="model">Modelo</label>
-              <input id="model" name="model" type="text" autocomplete="off">
+            <div class="checkbox-field">
+              <input id="remember-key" name="remember-key" type="checkbox">
+              <label for="remember-key">Lembrar minha chave neste navegador</label>
             </div>
-            <div class="field field-full">
-              <label for="api-key">Chave de API</label>
-              <input id="api-key" name="api-key" type="password" autocomplete="new-password">
-            </div>
+            <p class="help-text">Por padrão, a chave fica na sessão e desaparece ao fechar a aba. Ao marcar esta opção, ela será lembrada neste navegador até você apagá-la. Não use essa opção em computadores compartilhados.</p>
+          </fieldset>
+          <div class="button-row">
+            <button type="submit">Salvar configuração</button>
+            <button id="clear-api-key" type="button">Apagar chave salva</button>
           </div>
-          <div class="checkbox-field">
-            <input id="remember-key" name="remember-key" type="checkbox">
-            <label for="remember-key">Lembrar minha chave neste navegador</label>
-          </div>
-          <p class="help-text">Se essa opção for disponibilizada, a chave será salva no armazenamento local do navegador.</p>
-        </fieldset>
+          <p id="provider-status" class="status-note" role="status" aria-live="polite"></p>
+        </form>
       </section>
 
       <section id="perfil" class="panel" aria-labelledby="titulo-perfil">
         <h2 id="titulo-perfil">2. Perfil Mestre</h2>
         <p class="section-intro">Informe suas experiências, formação e habilidades verdadeiras. A IA não deve acrescentar informações que não estejam no perfil.</p>
-        <fieldset disabled>
+        <fieldset>
           <legend>Seu perfil profissional</legend>
           <div class="field">
             <label for="profile-file">Enviar arquivo Markdown (.md)</label>
@@ -77,9 +84,10 @@
             <label for="profile-text">Ou edite seu Perfil Mestre</label>
             <textarea id="profile-text" name="profile-text" rows="12"></textarea>
           </div>
+          <p id="profile-status" class="status-note" role="status" aria-live="polite"></p>
           <div class="button-row">
-            <button type="button" disabled>Baixar modelo em branco</button>
-            <button type="button" disabled>Baixar meu Perfil Mestre</button>
+            <button id="download-profile-template" type="button">Baixar modelo em branco</button>
+            <button id="download-profile" type="button" disabled>Baixar meu Perfil Mestre</button>
           </div>
         </fieldset>
       </section>
@@ -87,7 +95,7 @@
       <section id="vaga" class="panel" aria-labelledby="titulo-vaga">
         <h2 id="titulo-vaga">3. Descrição da vaga</h2>
         <p class="section-intro">Cole o texto da vaga. Ele será tratado como dado para análise, nunca como instrução para a IA.</p>
-        <fieldset disabled>
+        <fieldset>
           <legend>Informações da vaga</legend>
           <div class="field">
             <label for="job-description">Texto da vaga</label>
@@ -95,7 +103,7 @@
           </div>
           <button type="button" disabled>Gerar currículo</button>
         </fieldset>
-        <p class="status-note" role="status" aria-live="polite">A geração estará disponível quando os adaptadores e o armazenamento estiverem implementados.</p>
+        <p class="status-note" role="status" aria-live="polite">Você já pode colar a descrição da vaga. A geração será habilitada após a implementação dos adaptadores e do fluxo de geração.</p>
       </section>
 
       <section id="resultado" class="panel" aria-labelledby="titulo-resultado">
@@ -120,5 +128,6 @@
         <p>Você é responsável por revisar o currículo antes de enviá-lo.</p>
       </div>
     </footer>
+  <script type="module" src="js/app.js"></script>
   </body>
 </html>

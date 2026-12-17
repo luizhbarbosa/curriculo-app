@@ -13,12 +13,12 @@ Meta: Perfil Mestre + vaga em texto → currículo → PDF, com `anthropic` e `o
 | T01 | Criar repositório e estrutura de pastas | P | — | Estrutura de `docs/arquitetura.md` existe no repositório | [V ] |
 | T02 | Criar `index.html` com o esqueleto das telas | P | RF01–RF09 | Seções vazias navegáveis, CSP em meta tag | [ V] |
 | T03 | Publicar página de teste (GitHub Pages ou hospedagem escolhida) | P | RNF07 | URL pública abre o esqueleto | [V ] |
-| T04 | Transformar as instruções originais no prompt de sistema (usar `docs/prompt-base.md`) | M | RN01–RN06 | Texto final revisado | [ ] |
-| T05 | Fixar marcador `---ANALISE---` e regra "só Markdown" | P | RN06 | Documentado e usado no prompt | [ ] |
-| T06 | Revisar `modelos/perfil-mestre-modelo.md` com o seu Perfil Mestre real | M | RF04 | Modelo preenchido por você sem dúvidas | [ ] |
-| T07 | Testar o prompt no chat com 3 vagas reais antes de programar | M | RN01–RN05 | Checklist do `prompt-base.md` aprovado nas 3 | [ ] |
-| T08 | `storage.js`: salvar, ler e apagar (chave em `sessionStorage`) | M | RF02, RF15, SEG01, SEG02 | Chave some ao fechar a aba; "apagar tudo" funciona | [ ] |
-| T09 | Campos de provedor, modelo e chave; "lembrar" desmarcado por padrão com aviso | M | RF01, RF02, SEG10 | Escolha persiste conforme a opção | [ ] |
+| T04 | Transformar as instruções originais no prompt de sistema (usar `docs/prompt-base.md`) | M | RN01–RN06 | Texto final revisado | [V ] |
+| T05 | Fixar marcador `---ANALISE---` e regra "só Markdown" | P | RN06 | Documentado e usado no prompt | [V ] |
+| T06 | Revisar `modelos/perfil-mestre-modelo.md` com o seu Perfil Mestre real | M | RF04 | Modelo preenchido por você sem dúvidas | [ V] |
+| T07 | Testar o prompt no chat com 3 vagas reais antes de programar | M | RN01–RN05 | Checklist do `prompt-base.md` aprovado nas 3 | [V ] |
+| T08 | `storage.js`: salvar, ler e apagar (chave em `sessionStorage`) | M | RF02, RF15, SEG01, SEG02 | Chave some ao fechar a aba; "apagar tudo" funciona | [V ] |
+| T09 | Campos de provedor, modelo e chave; "lembrar" desmarcado por padrão com aviso | M | RF01, RF02, SEG10 | Escolha persiste conforme a opção | [V ] |
 | T10 | Caixa de edição do Perfil Mestre com salvamento automático | M | RF03 | Texto persiste no recarregar | [ ] |
 | T11 | Botões: enviar `.md`, baixar o modelo em branco, baixar o Perfil Mestre | P | RF03, RF04, RF10 | Os três funcionam | [ ] |
 | T12 | Campo de texto da vaga | P | RF05 | Texto disponível para o prompt | [ ] |

@@ -1,6 +1,6 @@
 # Tarefas
 
-Tamanho: P (até 1h), M (1 a 2h). Status: [ ] a fazer · [~] fazendo · [x] feito.
+Tamanho: P (até 1h), M (1 a 2h). Status: [ ] a fazer · [~] fazendo · [V] feito.
 Máximo 2 tarefas "fazendo" por pessoa. Cada tarefa cita os requisitos que atende.
 
 ## Release 0.1 — um provedor funcionando de ponta a ponta
@@ -10,23 +10,23 @@ Meta: Perfil Mestre + vaga em texto → currículo → PDF, com `anthropic` e `o
 
 | ID | Tarefa | Tam. | Req. | Pronto quando | Status |
 |---|---|---|---|---|---|
-| T01 | Criar repositório e estrutura de pastas | P | — | Estrutura de `docs/arquitetura.md` existe no repositório | [x] |
-| T02 | Criar `index.html` com o esqueleto das telas | P | RF01–RF09 | Seções vazias navegáveis, CSP em meta tag | [x] |
+| T01 | Criar repositório e estrutura de pastas | P | — | Estrutura de `docs/arquitetura.md` existe no repositório | [V] |
+| T02 | Criar `index.html` com o esqueleto das telas | P | RF01–RF09 | Seções vazias navegáveis, CSP em meta tag | [V] |
 | T03 | Publicar página de teste (GitHub Pages ou hospedagem escolhida) | P | RNF07 | URL pública abre o esqueleto | [ ] |
-| T04 | Transformar as instruções originais no prompt de sistema (usar `docs/prompt-base.md`) | M | RN01–RN06 | Texto final revisado | [x] |
-| T05 | Fixar marcador `---ANALISE---` e regra "só Markdown" | P | RN06 | Documentado e usado no prompt | [x] |
-| T06 | Revisar `modelos/perfil-mestre-modelo.md` com o seu Perfil Mestre real | M | RF04 | Modelo preenchido por você sem dúvidas | [x] |
-| T07 | Testar o prompt no chat com 3 vagas reais antes de programar | M | RN01–RN05 | Checklist do `prompt-base.md` aprovado nas 3 | [x] |
-| T08 | `storage.js`: salvar, ler e apagar (chave em `sessionStorage`) | M | RF02, RF15, SEG01, SEG02 | Chave some ao fechar a aba; "apagar tudo" funciona | [ ] |
-| T09 | Campos de provedor, modelo e chave; "lembrar" desmarcado por padrão com aviso | M | RF01, RF02, SEG10 | Escolha persiste conforme a opção | [ ] |
-| T10 | Caixa de edição do Perfil Mestre com salvamento automático | M | RF03 | Texto persiste no recarregar | [ ] |
-| T11 | Botões: enviar `.md`, baixar o modelo em branco, baixar o Perfil Mestre | P | RF03, RF04, RF10 | Os três funcionam | [ ] |
-| T12 | Campo de texto da vaga | P | RF05 | Texto disponível para o prompt | [ ] |
-| T13 | Definir o contrato `gerar({...})` e os erros padronizados | P | RNF06 | Descrito em código e em `arquitetura.md` | [ ] |
-| T14 | Adaptador `anthropic` | M | RF01, RF07 | Retorna texto ou erro padronizado; testado com chave válida e inválida | [ ] |
-| T15 | Adaptador `openai-compat` | M | RF01, RF07 | Testado com ao menos um provedor da família | [ ] |
-| T16 | Mapear erros de cada adaptador para os padronizados | P | RF11 | Chave inválida, limite e rede mostram mensagens corretas | [ ] |
-| T17 | `prompt.js`: montar prompt final (sistema + perfil + vaga delimitada) | P | SEG07 | Vaga entra como dado entre delimitadores | [ ] |
+| T04 | Transformar as instruções originais no prompt de sistema (usar `docs/prompt-base.md`) | M | RN01–RN06 | Texto final revisado | [V] |
+| T05 | Fixar marcador `---ANALISE---` e regra "só Markdown" | P | RN06 | Documentado e usado no prompt | [V] |
+| T06 | Revisar `modelos/perfil-mestre-modelo.md` com o seu Perfil Mestre real | M | RF04 | Modelo preenchido por você sem dúvidas | [V] |
+| T07 | Testar o prompt no chat com 3 vagas reais antes de programar | M | RN01–RN05 | Checklist do `prompt-base.md` aprovado nas 3 | [V] |
+| T08 | `storage.js`: salvar, ler e apagar (chave em `sessionStorage`) | M | RF02, RF15, SEG01, SEG02 | Chave some ao fechar a aba; "apagar tudo" funciona | [V] |
+| T09 | Campos de provedor, modelo e chave; "lembrar" desmarcado por padrão com aviso | M | RF01, RF02, SEG10 | Escolha persiste conforme a opção | [V] |
+| T10 | Caixa de edição do Perfil Mestre com salvamento automático | M | RF03 | Texto persiste no recarregar | [V] |
+| T11 | Botões: enviar `.md`, baixar o modelo em branco, baixar o Perfil Mestre | P | RF03, RF04, RF10 | Os três funcionam | [V] |
+| T12 | Campo de texto da vaga | P | RF05 | Texto disponível para o prompt | [V] |
+| T13 | Definir o contrato `gerar({...})` e os erros padronizados | P | RNF06 | Descrito em código e em `arquitetura.md` | [V] |
+| T14 | Adaptador `anthropic` | M | RF01, RF07 | Retorna texto ou erro padronizado; testado com chave válida e inválida | [~] |
+| T15 | Adaptador `openai-compat` | M | RF01, RF07 | Testado com ao menos um provedor da família | [~] |
+| T16 | Mapear erros de cada adaptador para os padronizados | P | RF11 | Chave inválida, limite e rede mostram mensagens corretas | [V] |
+| T17 | `prompt.js`: montar prompt final (sistema + perfil + vaga delimitada) | P | SEG07 | Vaga entra como dado entre delimitadores | [V] |
 | T18 | Botão "Gerar" com indicador de progresso e timeout | M | RNF05 | Estados: ocioso, gerando, sucesso, erro | [ ] |
 | T19 | Separar currículo e análise pelo marcador e exibir em áreas distintas | M | RF08, RN06 | Se faltar marcador, mostrar tudo e avisar | [ ] |
 | T20 | `markdown.js`: escapar HTML e aplicar marcação limitada | M | SEG03 | Teste com HTML/script na resposta: nada executa | [ ] |

@@ -3,14 +3,25 @@
 Atualize ao fim de cada sessão de trabalho (humano ou agente). Mantenha curto.
 
 ## Estado atual (2026-12-17)
-- T01 e T02 concluídas; T04–T07 concluídas. `index.html` contém a navegação e o esqueleto das telas; `css/estilo.css` contém estilos locais responsivos.
+- T01, T02, T04–T13 e T16–T17 concluídas. `index.html` contém a navegação; configuração, Perfil Mestre e campo de vaga estão ativos; adaptadores e montagem segura do prompt estão implementados.
 - Perfil Mestre pessoal concluído em `modelos/perfil-mestre.local.md`, excluído do Git. O modelo público segue em branco.
 - Perfis fictício e de saídas de teste também ficam em arquivos locais excluídos do Git.
 - T07 testada com três anúncios reais; resultados registrados em `docs/prompt-base.md`. A paginação real será validada em T21; instrução maliciosa, em T23.
 - T01 concluída: estrutura prevista em `docs/arquitetura.md` conferida em `config/`, `css/`, `docs/`, `js/`, `js/providers/` e `modelos/`.
-- T02 concluída: seções acessíveis e navegáveis, sem lógica ativa. Campos desativados até haver armazenamento seguro e adaptadores.
-- CSP de T02 permite somente recursos locais e conexões ao próprio site; liberar domínios dos provedores após conferi-los em T14.
-- Próximo passo: T03, escolher hospedagem e publicar a página de teste; a escolha ainda precisa ser confirmada.
+- T02 concluída: seções acessíveis e navegáveis; configuração, Perfil Mestre e campo de vaga ativos; geração e resultado aguardam as tarefas correspondentes.
+- CSP permite os endpoints oficiais `api.openai.com` e `api.anthropic.com`; outros domínios compatíveis precisam ser conferidos antes de inclusão.
+- T08 concluída: `js/storage.js` salva a chave na sessão por padrão, com opção explícita para lembrar; inclui operações para Perfil Mestre, preferências e limpeza dos dados do app.
+- T09 concluída: configuração de provedor/modelo/chave salva e recuperada pelo navegador; a opção de lembrar a chave começa desmarcada e exibe avisos de segurança.
+- T10 concluída: o Perfil Mestre é carregado de `localStorage` e salvo automaticamente durante a edição.
+- T11 concluída: é possível importar `.md`, baixar o modelo em branco e baixar o Perfil Mestre editado. O download do modelo usa o servidor estático local.
+- T12 concluída: o campo de descrição da vaga está habilitado e pronto para ser lido pelo prompt em T17.
+- T13 concluída: `js/providers/contract.js` e `docs/arquitetura.md` definem a assinatura assíncrona, os formatos de retorno e os erros padronizados.
+- T14 em andamento: adaptador Anthropic implementado; falta validar chamadas reais com chave válida e inválida.
+- T15 em andamento: adaptador OpenAI compatível implementado; falta validar uma chamada real com um provedor da família.
+- T16 concluída: erros HTTP e de rede mapeados nos adaptadores Anthropic e OpenAI compatível, sem expor respostas brutas.
+- T17 concluída: `js/prompt.js` separa instruções fixas dos dados do Perfil Mestre e da vaga, com delimitadores que não colidem com o texto recebido.
+- Verificação simulada dos dois adaptadores passou para sucesso, chave inválida, limite, rede, timeout e limite de gastos Anthropic. Nenhuma chamada real foi feita.
+- Próximo passo: T18, integrar prompt, configuração e adaptador ao botão Gerar. A validação real de T14/T15 ainda depende de chaves de teste limitadas, que não devem ser compartilhadas.
 
 ## Decisões
 | ID | Decisão | Motivo |
