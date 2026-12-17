@@ -1,0 +1,36 @@
+{
+  "_aviso": "Valores com \"confirmar\": true devem ser conferidos na documentação oficial do provedor antes do uso. URLs e nomes de modelo mudam com frequência.",
+  "provedores": [
+    {
+      "id": "anthropic",
+      "nome": "Claude (Anthropic)",
+      "familia": "anthropic",
+      "urlBase": null,
+      "modeloPadrao": null,
+      "aceitaImagem": true,
+      "linkChave": null,
+      "confirmar": true
+    },
+    {
+      "id": "openai",
+      "nome": "GPT (OpenAI)",
+      "familia": "openai-compat",
+      "urlBase": null,
+      "modeloPadrao": null,
+      "aceitaImagem": true,
+      "linkChave": null,
+      "confirmar": true
+    },
+    {
+      "id": "gemini",
+      "nome": "Gemini (Google)",
+      "familia": "gemini",
+      "urlBase": null,
+      "modeloPadrao": null,
+      "aceitaImagem": true,
+      "linkChave": null,
+      "confirmar": true,
+      "release": "0.2"
+    }
+  ]
+}
