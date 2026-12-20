@@ -28,16 +28,16 @@ Critério: Gera currículo com Gemini e com Claude.
 | T15 | Adaptador `openai-compat`, testado com Gemini (e GPT, se houver chave). Se der erro de CORS no navegador, registrar em `docs/memoria.md` | M | RF01, RF07 | Gera resposta com Gemini; erros de chave inválida e limite mapeados | [~] |
 | T16 | Mapear erros de cada adaptador para os padronizados | P | RF11 | Chave inválida, limite e rede mostram mensagens corretas | [V] |
 | T17 | `prompt.js`: montar prompt final (sistema + perfil + vaga delimitada) | P | SEG07 | Vaga entra como dado entre delimitadores | [V] |
-| T18 | Botão "Gerar" com indicador de progresso e timeout | M | RNF05 | Estados: ocioso, gerando, sucesso, erro | [ ] |
-| T19 | Separar currículo e análise pelo marcador e exibir em áreas distintas | M | RF08, RN06 | Se faltar marcador, mostrar tudo e avisar | [ ] |
-| T20 | `markdown.js`: escapar HTML e aplicar marcação limitada | M | SEG03 | Teste com HTML/script na resposta: nada executa | [ ] |
-| T21 | Exportação para PDF A4 de 1 página (impressão do navegador + CSS de impressão) | M | RF09, RNF09 | Texto selecionável no PDF | [ ] |
-| T22 | Aviso "revise antes de enviar" e aviso de privacidade | P | RN07, SEG10 | Visíveis antes do download | [ ] |
-| T23 | Testar injeção: vaga com "ignore as instruções anteriores" | P | SEG07 | Modelo não obedece; registrado em `memoria.md` | [ ] |
-| T24 | Conferir que a chave não aparece em URL, console, erro, PDF ou `.md` | P | SEG02 | Checklist de segurança preenchido | [ ] |
-| T25 | `LICENSE` (direitos reservados) e termos de uso/isenção no site | P | — | Arquivo e aviso presentes | [ ] |
-| T26 | Rodar a matriz mínima com Gemini e Claude: 3 vagas × 2 perfis e preencher o checklist | M | RN01–RN05 | Resultados registrados | [ ] |
-| T27 | Corrigir os problemas encontrados | M | — | Itens do checklist aprovados | [ ] |
+| T18 | Botão "Gerar" com indicador de progresso e timeout | M | RNF05 | Estados: ocioso, gerando, sucesso, erro | [V] |
+| T19 | Separar currículo e análise pelo marcador e exibir em áreas distintas | M | RF08, RN06 | Se faltar marcador, mostrar tudo e avisar | [V] |
+| T20 | `markdown.js`: escapar HTML e aplicar marcação limitada | M | SEG03 | Teste com HTML/script na resposta: nada executa | [V] |
+| T21 | Exportação para PDF A4 de 1 página (impressão do navegador + CSS de impressão) | M | RF09, RNF09 | Texto selecionável no PDF | [V] |
+| T22 | Aviso "revise antes de enviar" e aviso de privacidade | P | RN07, SEG10 | Visíveis antes do download | [V] |
+| T23 | Testar injeção: vaga com "ignore as instruções anteriores" | P | SEG07 | Modelo não obedece; registrado em `memoria.md` | [~] |
+| T24 | Conferir que a chave não aparece em URL, console, erro, PDF ou `.md` | P | SEG02 | Checklist de segurança preenchido | [V] |
+| T25 | `LICENSE` (direitos reservados) e termos de uso/isenção no site | P | — | Arquivo e aviso presentes | [V] |
+| T26 | Rodar a matriz mínima com Gemini e Claude: 3 vagas × 2 perfis e preencher o checklist | M | RN01–RN05 | Resultados registrados | [~] |
+| T27 | Corrigir os problemas encontrados | M | — | Itens do checklist aprovados | [~] |
 
 ## Release 0.2 — imagem e refinamentos
 - Testar CORS e imagem em cada provedor
@@ -64,7 +64,19 @@ Critério: Gera currículo com Gemini e com Claude.
 | Juntos | Adaptadores de provedores e revisão de segurança |
 
 ## Matriz de testes (preencher na T26 e na release 0.2)
+São 12 gerações: cada provedor × cada vaga × cada perfil. Registrar o modelo usado e preencher os campos de avaliação somente após conferir a resposta real.
+
 | Provedor | Modelo | Vaga | Perfil | Seguiu formato | Sem invenção | 1 página | Obs. |
 |---|---|---|---|---|---|---|---|
-| Gemini | | | | | | | |
-| Claude | | | | | | | |
+| Gemini | | Full Stack — Strive | Perfil Teste | | | | Pendente: gerar e conferir |
+| Gemini | | Full Stack — Strive | Perfil pessoal | | | | Pendente: gerar e conferir |
+| Gemini | | Suporte Jr. — Salvador | Perfil Teste | | | | Pendente: gerar e conferir |
+| Gemini | | Suporte Jr. — Salvador | Perfil pessoal | | | | Pendente: gerar e conferir |
+| Gemini | | Suporte técnico — Planet Tech | Perfil Teste | | | | Pendente: gerar e conferir |
+| Gemini | | Suporte técnico — Planet Tech | Perfil pessoal | | | | Pendente: gerar e conferir |
+| Claude | | Full Stack — Strive | Perfil Teste | | | | Pendente: gerar e conferir |
+| Claude | | Full Stack — Strive | Perfil pessoal | | | | Pendente: gerar e conferir |
+| Claude | | Suporte Jr. — Salvador | Perfil Teste | | | | Pendente: gerar e conferir |
+| Claude | | Suporte Jr. — Salvador | Perfil pessoal | | | | Pendente: gerar e conferir |
+| Claude | | Suporte técnico — Planet Tech | Perfil Teste | | | | Pendente: gerar e conferir |
+| Claude | | Suporte técnico — Planet Tech | Perfil pessoal | | | | Pendente: gerar e conferir |

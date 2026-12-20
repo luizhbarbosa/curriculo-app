@@ -4,12 +4,12 @@ Atualize ao fim de cada sessão de trabalho (humano ou agente). Mantenha curto.
 
 ## Estado atual (2026-12-20)
 - Decisão registrada: Gemini na 0.1.
-- T01, T02, T04–T13 e T16–T17 concluídas. `index.html` contém a navegação; configuração, Perfil Mestre e campo de vaga estão ativos; adaptadores e montagem segura do prompt estão implementados.
+- T01, T02, T04–T13, T16–T22 e T24–T25 concluídas. T26 e T27 estão em andamento; a matriz prevê 12 gerações reais (Gemini e Claude × 3 vagas × 2 perfis).
 - Perfil Mestre pessoal concluído em `modelos/perfil-mestre.local.md`, excluído do Git. O modelo público segue em branco.
 - Perfis fictício e de saídas de teste também ficam em arquivos locais excluídos do Git.
-- T07 testada com três anúncios reais; resultados registrados em `docs/prompt-base.md`. A paginação real será validada em T21; instrução maliciosa, em T23.
+- T07 testada com três anúncios reais; resultados registrados em `docs/prompt-base.md`. A folha de impressão de T21 limita o currículo a uma página A4.
 - T01 concluída: estrutura prevista em `docs/arquitetura.md` conferida em `config/`, `css/`, `docs/`, `js/`, `js/providers/` e `modelos/`.
-- T02 concluída: seções acessíveis e navegáveis; configuração, Perfil Mestre e campo de vaga ativos; geração e resultado aguardam as tarefas correspondentes.
+- T02 concluída: seções acessíveis e navegáveis; configuração, Perfil Mestre, vaga, geração, áreas separadas de resultado e exportação ativos.
 - CSP permite os endpoints oficiais `api.openai.com` e `api.anthropic.com`; outros domínios compatíveis precisam ser conferidos antes de inclusão.
 - T08 concluída: `js/storage.js` salva a chave na sessão por padrão, com opção explícita para lembrar; inclui operações para Perfil Mestre, preferências e limpeza dos dados do app.
 - T09 concluída: configuração de provedor/modelo/chave salva e recuperada pelo navegador; a opção de lembrar a chave começa desmarcada e exibe avisos de segurança.
@@ -21,8 +21,18 @@ Atualize ao fim de cada sessão de trabalho (humano ou agente). Mantenha curto.
 - T15 em andamento: adaptador OpenAI compatível implementado; falta validar uma chamada real com um provedor da família.
 - T16 concluída: erros HTTP e de rede mapeados nos adaptadores Anthropic e OpenAI compatível, sem expor respostas brutas.
 - T17 concluída: `js/prompt.js` separa instruções fixas dos dados do Perfil Mestre e da vaga, com delimitadores que não colidem com o texto recebido.
+- T18 concluída: botão Gerar valida entradas, exibe estados e progresso, aplica timeout e mostra a resposta formatada com segurança.
 - Verificação simulada dos dois adaptadores passou para sucesso, chave inválida, limite, rede, timeout e limite de gastos Anthropic. Nenhuma chamada real foi feita.
-- Próximo passo: T18, integrar prompt, configuração e adaptador ao botão Gerar. A validação real de T14/T15 ainda depende de chaves de teste limitadas, que não devem ser compartilhadas.
+- T19 concluída: resposta separada pelo marcador exato em uma linha própria; se o marcador faltar ou se repetir, o texto completo é mostrado e há aviso.
+- T20 concluída: `js/markdown.js` escapa conteúdo e aplica títulos, listas e negrito limitados. Verificação com `<script>` e `<img onerror>` confirmou que as tags ficam como texto escapado.
+- T21 concluída: impressão nativa para A4, somente o currículo visível, texto selecionável e escala para caber em uma página.
+- T22 concluída: avisos de revisão do conteúdo e privacidade aparecem antes do botão de PDF; o aviso geral de privacidade descreve o envio direto ao provedor durante a geração.
+- T23 em andamento: o prompt trata a vaga como dado não confiável e manda ignorar instruções embutidas. Caso de teste documentado em `docs/prompt-base.md`; falta conferir a resposta de um modelo em geração real. Não foi feita chamada externa nem usada chave.
+- T24 concluída por auditoria estática: chave vai somente no cabeçalho Bearer, não há chamadas a `console`, erros exibidos são padronizados, a impressão contém somente o currículo, e downloads `.md` usam o template ou o campo de Perfil Mestre, separado do campo da chave. Nenhuma chave real foi usada.
+- T25 concluída: `LICENSE` reserva os direitos do código; o rodapé do site apresenta termos de uso, privacidade, revisão do conteúdo, ausência de garantia e link para a licença. A nota de coautoria da licença ainda precisa ser resolvida se houver coautor.
+- T26 em andamento: as 12 combinações de Gemini/Claude, três vagas e dois perfis estão listadas em `docs/tarefas.md`. Nenhuma geração real foi feita porque este ambiente não tem navegador interativo nem chave de teste acessível; os resultados permanecem pendentes.
+- T27 em andamento: corrigido o seletor e o roteamento dos provedores via `config/providers.json`; o Gemini agora usa a família `openai-compat`, sua URL base configurada e domínio na CSP. A validação funcional depende das chamadas reais de T26.
+- Próximo passo: executar as gerações de T23 e T26 no app com chaves de teste limitadas e registrar apenas resultados, sem compartilhar as chaves. A validação real de T14/T15 também segue pendente.
 
 ## Decisões
 | ID | Decisão | Motivo |

@@ -110,10 +110,14 @@ Referências oficiais: [Anthropic Messages API](https://platform.claude.com/docs
 ## 6. Fluxo de dados
 1. O aluno preenche o Perfil Mestre (`.md`) e a vaga.
 2. `prompt.js` mantém as instruções fixas no sistema e monta a mensagem do usuário com Perfil Mestre e vaga em blocos delimitados, como dados.
-3. O adaptador envia sistema e mensagem do usuário diretamente à API do provedor.
-4. A resposta volta em Markdown; o app separa currículo e análise pelo marcador `---ANALISE---`.
-5. O currículo aparece (como texto, editável); a análise, em área separada.
-6. `exportar.js` converte o Markdown (escapando HTML) e abre a impressão para salvar como PDF.
+3. `app.js` carrega `config/providers.json`, popula o seletor e seleciona o adaptador pela família; para provedores compatíveis, repassa a URL base configurada. Sistema e mensagem do usuário seguem diretamente à API, com timeout.
+4. A interface mostra os estados ocioso, gerando, sucesso e erro; durante a chamada, exibe progresso e desativa o botão.
+5. O app separa currículo e análise pelo marcador exato `---ANALISE---` em uma linha própria. `markdown.js` escapa o texto antes de aplicar títulos, listas e negrito limitados; só o HTML produzido por essa função é inserido no DOM. Se faltar ou repetir o marcador, mostra a resposta completa na área de currículo e avisa.
+6. `exportar.js` abre a impressão nativa; `@page` define A4, CSS oculta a interface e mantém só o currículo, e um ajuste de escala limita o conteúdo a uma página. O PDF mantém texto selecionável.
+
+O botão de PDF só habilita depois que há currículo separado pelo marcador. A folha de impressão mantém
+somente `#resume-for-print`, usa margens A4 de 12 mm e escala o conteúdo até a altura útil de 273 mm.
+O navegador imprime os elementos de texto e marcação diretamente; não cria uma imagem do currículo.
 
 ## 7. O que fica salvo no navegador
 | Item | Onde | Observação |
