@@ -18,7 +18,7 @@ Itens marcados **[A CONFIRMAR]** são suposições a validar.
 ## 3. Requisitos funcionais
 | ID | Requisito | Prior. | Release |
 |---|---|---|---|
-| RF01 | Escolher provedor e modelo de IA | M | 0.1 |
+| RF01 | Escolher provedor e modelo de IA. Provedores da 0.1: Claude e Gemini (GPT opcional) | M | 0.1 |
 | RF02 | Informar a chave de API, com opção de lembrar ou não | M | 0.1 |
 | RF03 | Informar o Perfil Mestre (editar na tela ou enviar `.md`) | M | 0.1 |
 | RF04 | Baixar o modelo de Perfil Mestre em branco | M | 0.1 |
@@ -66,6 +66,7 @@ Itens marcados **[A CONFIRMAR]** são suposições a validar.
 
 Observações:
 - O provedor personalizado (RF18) exige abrir `connect-src`, o que enfraquece SEG04. **No MVP: só provedores da lista fixa.** [A CONFIRMAR]
+- O domínio `https://generativelanguage.googleapis.com` entra no `connect-src` da CSP (SEG04).
 - A CSP por meta tag tem limites; algumas proteções só funcionam por cabeçalho HTTP. Confirmar o que a hospedagem permite.
 
 ## 6. Regras de negócio

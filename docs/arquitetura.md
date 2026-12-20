@@ -50,7 +50,6 @@ configuração em vez de código (`config/providers.json`), camadas separadas po
       index.js        # registro e escolha do adaptador pela família
       anthropic.js    # POST /v1/messages
       openai-compat.js  # POST /chat/completions; base HTTPS configurável
-      gemini.js       # release 0.2
   /config   providers.json
   /modelos  perfil-mestre-modelo.md   # (e, depois, modelos de currículo)
   /docs     requisitos.md arquitetura.md prompt-base.md memoria.md tarefas.md trabalho-esqueleto.md
@@ -60,8 +59,7 @@ configuração em vez de código (`config/providers.json`), camadas separadas po
 | Família | Atende | Observação |
 |---|---|---|
 | `anthropic` | Claude | Formato próprio |
-| `gemini` | Gemini | Formato próprio (há também um modo compatível; confirmar na documentação) |
-| `openai-compat` | GPT, Grok, DeepSeek, Qwen, Kimi e outros | Um adaptador, vários provedores; muda URL base, modelo e chave |
+| `openai-compat` | GPT, Gemini (modo compatível), Grok, DeepSeek, Qwen, Kimi e outros | Um adaptador, vários provedores; muda URL base, modelo e chave |
 
 `config/providers.json` descreve cada provedor. **Valores de URL e modelo devem ser confirmados na
 documentação oficial de cada provedor** (mudam com frequência); por isso o arquivo traz `"confirmar": true`.
@@ -112,10 +110,14 @@ Referências oficiais: [Anthropic Messages API](https://platform.claude.com/docs
 ## 6. Fluxo de dados
 1. O aluno preenche o Perfil Mestre (`.md`) e a vaga.
 2. `prompt.js` mantém as instruções fixas no sistema e monta a mensagem do usuário com Perfil Mestre e vaga em blocos delimitados, como dados.
-3. O adaptador envia sistema e mensagem do usuário diretamente à API do provedor.
-4. A resposta volta em Markdown; o app separa currículo e análise pelo marcador `---ANALISE---`.
-5. O currículo aparece (como texto, editável); a análise, em área separada.
-6. `exportar.js` converte o Markdown (escapando HTML) e abre a impressão para salvar como PDF.
+3. `app.js` carrega `config/providers.json`, popula o seletor e seleciona o adaptador pela família; para provedores compatíveis, repassa a URL base configurada. Sistema e mensagem do usuário seguem diretamente à API, com timeout.
+4. A interface mostra os estados ocioso, gerando, sucesso e erro; durante a chamada, exibe progresso e desativa o botão.
+5. O app separa currículo e análise pelo marcador exato `---ANALISE---` em uma linha própria. `markdown.js` escapa o texto antes de aplicar títulos, listas e negrito limitados; só o HTML produzido por essa função é inserido no DOM. Se faltar ou repetir o marcador, mostra a resposta completa na área de currículo e avisa.
+6. `exportar.js` abre a impressão nativa; `@page` define A4, CSS oculta a interface e mantém só o currículo, e um ajuste de escala limita o conteúdo a uma página. O PDF mantém texto selecionável.
+
+O botão de PDF só habilita depois que há currículo separado pelo marcador. A folha de impressão mantém
+somente `#resume-for-print`, usa margens A4 de 12 mm e escala o conteúdo até a altura útil de 273 mm.
+O navegador imprime os elementos de texto e marcação diretamente; não cria uma imagem do currículo.
 
 ## 7. O que fica salvo no navegador
 | Item | Onde | Observação |
@@ -139,7 +141,7 @@ persistem em `localStorage`, enquanto a chave só é lembrada ali quando a opç�
 <meta http-equiv="Content-Security-Policy"
   content="default-src 'self'; script-src 'self'; style-src 'self';
            img-src 'self' data: blob:; object-src 'none'; base-uri 'none';
-           connect-src 'self' https://api.anthropic.com [DOMÍNIOS DA LISTA FIXA];">
+           connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com [DOMÍNIOS DA LISTA FIXA];">
 ```
   Ajustar conforme os provedores da lista. [A CONFIRMAR] com a hospedagem escolhida.
 - Chave nunca em URL, log, erro, PDF ou arquivo baixado.
@@ -152,6 +154,7 @@ persistem em `localStorage`, enquanto a chave só é lembrada ali quando a opç�
 | Chave do aluno (BYOK) | O projeto não paga nem guarda nada | Chave única do projeto |
 | Perfil Mestre em Markdown | Fácil de editar e ideal para o prompt | JSON (frágil para quem não programa) |
 | Famílias de adaptadores | Um adaptador atende vários provedores | Um adaptador por provedor |
+| Gemini via modo compatível com OpenAI | Um adaptador a menos | Adaptador nativo |
 | Chave só na sessão por padrão | Reduz risco de vazamento | Salvar sempre |
 | PDF pela impressão do navegador [A CONFIRMAR] | Sem dependência, texto selecionável | Biblioteca de PDF |
 | JS puro, sem framework | Simplicidade e menos superfície de ataque | React/Vue |

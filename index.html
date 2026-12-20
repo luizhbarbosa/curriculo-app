@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Prepare um currículo adaptado a uma vaga com seus dados locais.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.openai.com https://api.anthropic.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com">
     <title>Gerador de currículo para vagas</title>
     <link rel="stylesheet" href="css/estilo.css">
   </head>
@@ -29,7 +29,7 @@
     <main id="conteudo" class="page-width">
       <aside class="notice" aria-label="Aviso de privacidade">
         <h2>Privacidade</h2>
-        <p>O projeto não deve receber seus dados nem sua chave. Quando a geração estiver disponível, o navegador enviará as informações diretamente ao provedor de IA escolhido. Confira a política desse provedor antes de continuar.</p>
+        <p>Este site não tem servidor próprio. Ao gerar o currículo, o navegador envia seu Perfil Mestre e o texto da vaga diretamente ao provedor de IA escolhido; a chave é enviada para autenticar a solicitação. Confira a política de privacidade do provedor antes de continuar.</p>
         <p>A chave é armazenada somente neste navegador e enviada diretamente ao provedor escolhido. Use uma chave com limite de gastos, evite computadores compartilhados e apague a chave quando terminar.</p>
       </aside>
 
@@ -44,8 +44,6 @@
                 <label for="provider">Provedor</label>
                 <select id="provider" name="provider" required>
                   <option value="">Selecione um provedor</option>
-                  <option value="anthropic">Anthropic</option>
-                  <option value="openai-compat">OpenAI compatível</option>
                 </select>
               </div>
               <div class="field">
@@ -101,31 +99,51 @@
             <label for="job-description">Texto da vaga</label>
             <textarea id="job-description" name="job-description" rows="10"></textarea>
           </div>
-          <button type="button" disabled>Gerar currículo</button>
+          <button id="generate-resume" type="button" disabled>Gerar currículo</button>
         </fieldset>
-        <p class="status-note" role="status" aria-live="polite">Você já pode colar a descrição da vaga. A geração será habilitada após a implementação dos adaptadores e do fluxo de geração.</p>
+        <p id="generation-status" class="status-note" data-state="idle" role="status" aria-live="polite">Preencha provedor, modelo, chave, Perfil Mestre e vaga para gerar.</p>
+        <progress id="generation-progress" max="100" aria-label="Gerando currículo" hidden></progress>
       </section>
 
       <section id="resultado" class="panel" aria-labelledby="titulo-resultado">
         <h2 id="titulo-resultado">4. Resultado</h2>
         <p class="section-intro">Revise todas as informações antes de usar o currículo em uma candidatura.</p>
         <div class="result-grid">
-          <section class="result-area" aria-labelledby="titulo-curriculo">
+          <section id="resume-for-print" class="result-area" aria-labelledby="titulo-curriculo">
             <h3 id="titulo-curriculo">Currículo</h3>
-            <p class="empty-state">O currículo gerado aparecerá aqui.</p>
+            <p id="curriculum-empty" class="empty-state">O currículo gerado aparecerá aqui.</p>
+            <div id="curriculum-output" class="markdown-output" hidden></div>
           </section>
-          <section class="result-area" aria-labelledby="titulo-analise">
+          <section id="analysis-result" class="result-area" aria-labelledby="titulo-analise">
             <h3 id="titulo-analise">Análise da vaga</h3>
-            <p class="empty-state">A análise do que a vaga pede e do que falta aparecerá aqui.</p>
+            <p id="analysis-empty" class="empty-state">A análise do que a vaga pede e do que falta aparecerá aqui.</p>
+            <div id="analysis-output" class="markdown-output" hidden></div>
           </section>
         </div>
-        <button type="button" disabled>Salvar currículo em PDF</button>
+        <div class="result-notices">
+          <aside class="notice" aria-labelledby="review-warning-title">
+            <h3 id="review-warning-title">Antes de enviar</h3>
+            <p>A IA pode cometer erros ou omitir informações. Confira nomes, contatos, datas, experiências e todo o conteúdo do currículo. Envie-o somente depois de confirmar que está correto.</p>
+          </aside>
+          <aside class="notice" aria-labelledby="result-privacy-title">
+            <h3 id="result-privacy-title">Privacidade</h3>
+            <p>O Perfil Mestre e a vaga são enviados diretamente ao provedor escolhido durante a geração, conforme a política dele. A chave serve para autenticar a solicitação e não é incluída no PDF.</p>
+          </aside>
+        </div>
+        <button id="print-resume" type="button" disabled>Salvar currículo em PDF</button>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="page-width">
         <p>Você é responsável por revisar o currículo antes de enviá-lo.</p>
+        <section class="terms-of-use" aria-labelledby="terms-title">
+          <h2 id="terms-title">Termos de uso e isenção</h2>
+          <p>Use o aplicativo para preparar seu currículo. Você é responsável pelas informações fornecidas, por revisar o conteúdo gerado e por decidir como usá-lo.</p>
+          <p>Respostas de inteligência artificial podem conter erros, omissões ou informações inadequadas. O aplicativo não garante entrevista, contratação ou a exatidão do resultado.</p>
+          <p>Para gerar um currículo, o Perfil Mestre, o texto da vaga e a chave de API são enviados diretamente ao provedor escolhido. O provedor trata esses dados conforme suas próprias condições e política de privacidade; consulte-as antes de usar o serviço. Os custos da API, se houver, são cobrados pelo provedor conforme sua conta e configuração.</p>
+          <p>O código deste aplicativo é protegido por direitos reservados. Consulte a <a href="LICENSE">licença do projeto</a>.</p>
+        </section>
       </div>
     </footer>
   <script type="module" src="js/app.js"></script>

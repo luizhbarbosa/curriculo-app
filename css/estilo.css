@@ -112,6 +112,17 @@ main {
   margin-block-end: 0;
 }
 
+.notice h3 {
+  margin-block: 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.result-notices {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+
 .section-intro {
   max-width: 48rem;
   color: #3d4b55;
@@ -228,6 +239,138 @@ textarea:disabled {
   margin-block: 1rem 0;
 }
 
+#generation-progress {
+  width: 100%;
+  margin-block-start: 0.75rem;
+}
+
+.markdown-output {
+  margin: 0.75rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.markdown-output > :first-child {
+  margin-block-start: 0;
+}
+
+.markdown-output > :last-child {
+  margin-block-end: 0;
+}
+
+.markdown-output ul {
+  padding-inline-start: 1.35rem;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    color: #000;
+    background: #fff;
+  }
+
+  body > * {
+    display: none !important;
+  }
+
+  body > main#conteudo {
+    display: block !important;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  body > main#conteudo > * {
+    display: none !important;
+  }
+
+  body > main#conteudo > #resultado {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+  }
+
+  #resultado > * {
+    display: none !important;
+  }
+
+  #resultado > .result-grid {
+    display: block !important;
+    margin: 0;
+  }
+
+  #resume-for-print {
+    display: block !important;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    color: #000;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #analysis-result {
+    display: none !important;
+  }
+
+  #resume-for-print > h3 {
+    display: none;
+  }
+
+  #resume-for-print .markdown-output {
+    margin: 0;
+    font: 9.5pt/1.15 Arial, Helvetica, sans-serif;
+  }
+
+  #resume-for-print .markdown-output h1 {
+    margin: 0 0 0.4em;
+    font-size: 15pt;
+    line-height: 1.15;
+  }
+
+  #resume-for-print .markdown-output h2 {
+    margin: 0.55em 0 0.2em;
+    font-size: 11pt;
+    line-height: 1.15;
+  }
+
+  #resume-for-print .markdown-output h3,
+  #resume-for-print .markdown-output h4,
+  #resume-for-print .markdown-output h5,
+  #resume-for-print .markdown-output h6 {
+    margin: 0.45em 0 0.15em;
+    font-size: 10pt;
+    line-height: 1.15;
+  }
+
+  #resume-for-print .markdown-output p {
+    margin: 0 0 0.35em;
+  }
+
+  #resume-for-print .markdown-output ul {
+    margin: 0.1em 0 0.4em;
+    padding-inline-start: 1.2em;
+  }
+
+  #resume-for-print .markdown-output li {
+    margin-block: 0.1em;
+  }
+}
+
 .result-grid {
   margin-block: 1rem;
 }
@@ -252,6 +395,20 @@ textarea:disabled {
 
 .site-footer p {
   margin: 0;
+}
+
+.terms-of-use {
+  max-width: 52rem;
+  margin-block-start: 1rem;
+}
+
+.terms-of-use h2 {
+  margin-block: 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.terms-of-use p + p {
+  margin-block-start: 0.65rem;
 }
 
 :focus-visible {
