@@ -50,7 +50,6 @@ configuração em vez de código (`config/providers.json`), camadas separadas po
       index.js        # registro e escolha do adaptador pela família
       anthropic.js    # POST /v1/messages
       openai-compat.js  # POST /chat/completions; base HTTPS configurável
-      gemini.js       # release 0.2
   /config   providers.json
   /modelos  perfil-mestre-modelo.md   # (e, depois, modelos de currículo)
   /docs     requisitos.md arquitetura.md prompt-base.md memoria.md tarefas.md trabalho-esqueleto.md
@@ -60,8 +59,7 @@ configuração em vez de código (`config/providers.json`), camadas separadas po
 | Família | Atende | Observação |
 |---|---|---|
 | `anthropic` | Claude | Formato próprio |
-| `gemini` | Gemini | Formato próprio (há também um modo compatível; confirmar na documentação) |
-| `openai-compat` | GPT, Grok, DeepSeek, Qwen, Kimi e outros | Um adaptador, vários provedores; muda URL base, modelo e chave |
+| `openai-compat` | GPT, Gemini (modo compatível), Grok, DeepSeek, Qwen, Kimi e outros | Um adaptador, vários provedores; muda URL base, modelo e chave |
 
 `config/providers.json` descreve cada provedor. **Valores de URL e modelo devem ser confirmados na
 documentação oficial de cada provedor** (mudam com frequência); por isso o arquivo traz `"confirmar": true`.
@@ -139,7 +137,7 @@ persistem em `localStorage`, enquanto a chave só é lembrada ali quando a opç�
 <meta http-equiv="Content-Security-Policy"
   content="default-src 'self'; script-src 'self'; style-src 'self';
            img-src 'self' data: blob:; object-src 'none'; base-uri 'none';
-           connect-src 'self' https://api.anthropic.com [DOMÍNIOS DA LISTA FIXA];">
+           connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com [DOMÍNIOS DA LISTA FIXA];">
 ```
   Ajustar conforme os provedores da lista. [A CONFIRMAR] com a hospedagem escolhida.
 - Chave nunca em URL, log, erro, PDF ou arquivo baixado.
@@ -152,6 +150,7 @@ persistem em `localStorage`, enquanto a chave só é lembrada ali quando a opç�
 | Chave do aluno (BYOK) | O projeto não paga nem guarda nada | Chave única do projeto |
 | Perfil Mestre em Markdown | Fácil de editar e ideal para o prompt | JSON (frágil para quem não programa) |
 | Famílias de adaptadores | Um adaptador atende vários provedores | Um adaptador por provedor |
+| Gemini via modo compatível com OpenAI | Um adaptador a menos | Adaptador nativo |
 | Chave só na sessão por padrão | Reduz risco de vazamento | Salvar sempre |
 | PDF pela impressão do navegador [A CONFIRMAR] | Sem dependência, texto selecionável | Biblioteca de PDF |
 | JS puro, sem framework | Simplicidade e menos superfície de ataque | React/Vue |

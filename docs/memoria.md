@@ -2,7 +2,8 @@
 
 Atualize ao fim de cada sessão de trabalho (humano ou agente). Mantenha curto.
 
-## Estado atual (2026-12-17)
+## Estado atual (2026-12-20)
+- Decisão registrada: Gemini na 0.1.
 - T01, T02, T04–T13 e T16–T17 concluídas. `index.html` contém a navegação; configuração, Perfil Mestre e campo de vaga estão ativos; adaptadores e montagem segura do prompt estão implementados.
 - Perfil Mestre pessoal concluído em `modelos/perfil-mestre.local.md`, excluído do Git. O modelo público segue em branco.
 - Perfis fictício e de saídas de teste também ficam em arquivos locais excluídos do Git.
@@ -37,13 +38,17 @@ Atualize ao fim de cada sessão de trabalho (humano ou agente). Mantenha curto.
 | D09 | Sem licença de código aberto: todos os direitos reservados, começar assim e reavaliar | Menos complexidade; dá para abrir depois se for o único autor |
 | D10 | Sem contribuições de terceiros por enquanto | Preservar a liberdade de mudar a licença |
 | D11 | Documentos em português; código e nomes técnicos em inglês [A CONFIRMAR] | Convenção |
-| D12 | Release 0.1 com `anthropic` + `openai-compat`; `gemini` na 0.2 | Cobre Claude, GPT, Grok, DeepSeek etc. com dois adaptadores |
+| D12 | Release 0.1 com anthropic + openai-compat (Claude, Gemini e, se houver chave, GPT) | Claude e Gemini disponíveis desde o início; GPT opcional |
+| D13 | Gemini via modo compatível com OpenAI, na release 0.1; adaptador nativo só se aparecer necessidade | Um adaptador a menos e Gemini disponível desde o início |
 
 ## Suposições a confirmar
 - Hospedagem: GitHub Pages para o primeiro teste [A CONFIRMAR]; o diretório acadêmico aceita site estático? [A CONFIRMAR]
 - PDF pela impressão do navegador [A CONFIRMAR]
 - Provedor personalizado ("Outro provedor") fora do MVP, por causa da CSP [A CONFIRMAR]
 - Modelo de IA fixo por provedor, com campo editável [A CONFIRMAR]
+- Chamada direta do navegador ao Gemini (CORS): testar na T15.
+- Nome do modelo: conferir no Google AI Studio qual a chave pode usar.
+- Política de dados do plano gratuito do Google: conferir antes de oferecer aos alunos.
 - Se o colega será coautor ou só ajudará em partes (afeta `LICENSE` e `CONTRIBUTING.md`) [A CONFIRMAR]
 
 ## Pendências

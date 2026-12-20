@@ -24,13 +24,12 @@
     {
       "id": "gemini",
       "nome": "Gemini (Google)",
-      "familia": "gemini",
-      "urlBase": null,
+      "familia": "openai-compat",
+      "urlBase": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "modeloPadrao": null,
       "aceitaImagem": true,
       "linkChave": null,
-      "confirmar": true,
-      "release": "0.2"
+      "confirmar": true
     }
   ]
 }
