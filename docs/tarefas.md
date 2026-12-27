@@ -13,7 +13,7 @@ Critério: Gera currículo com Gemini e com Claude.
 |---|---|---|---|---|---|
 | T01 | Criar repositório e estrutura de pastas | P | — | Estrutura de `docs/arquitetura.md` existe no repositório | [V] |
 | T02 | Criar `index.html` com o esqueleto das telas | P | RF01–RF09 | Seções vazias navegáveis, CSP em meta tag | [V] |
-| T03 | Publicar página de teste (GitHub Pages ou hospedagem escolhida) | P | RNF07 | URL pública abre o esqueleto | [ ] |
+| T03 | Publicar página de teste (GitHub Pages ou hospedagem escolhida) | P | RNF07 | URL pública abre o esqueleto | [ v] |
 | T04 | Transformar as instruções originais no prompt de sistema (usar `docs/prompt-base.md`) | M | RN01–RN06 | Texto final revisado | [V] |
 | T05 | Fixar marcador `---ANALISE---` e regra "só Markdown" | P | RN06 | Documentado e usado no prompt | [V] |
 | T06 | Revisar `modelos/perfil-mestre-modelo.md` com o seu Perfil Mestre real | M | RF04 | Modelo preenchido por você sem dúvidas | [V] |
